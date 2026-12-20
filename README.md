@@ -1,4 +1,7 @@
 # Satisfactory Mod Manager
+<img width="1644" height="1049" alt="image" src="https://github.com/user-attachments/assets/fe9a42a5-9f2d-4ee3-95c7-19698785a89e" />
+
+<img width="1331" height="693" alt="image" src="https://github.com/user-attachments/assets/e8af4082-c16a-4016-950c-aad9cbb9e0cc" />
 
 Mod manager for [Satisfactory](https://www.satisfactorygame.com/).
 Handles all the steps of installing mods for you.
