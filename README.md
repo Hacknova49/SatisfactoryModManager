@@ -10,13 +10,27 @@ Implemented in [Wails](https://wails.io/) using [Svelte](https://svelte.dev/) an
 Check the [modding documentation](https://docs.ficsit.app/satisfactory-modding/latest/index.html#_for_users)
 for installation and usage instructions.
 
+Download the latest Windows installer from the
+[GitHub Releases page](https://github.com/Hacknova49/SatisfactoryModManager/releases).
+The Windows release asset is named `SatisfactoryModManager-Setup.exe`.
+
+## What's new in 3.2.1
+
+* Added support for manually selecting a Satisfactory game folder
+* Added support for Epic Games Store v2 install data
+* Added support for the new Epic Games Store v1 install data format
+* Improved profile import handling for the game's version
+* Improved Steam installation discovery when `~/.steam` is moved outside the home directory
+
 ## Features
 
-* One-click install of any mod
-* Automatically downloads the dependencies of any mod
+* One-click mod installation
+* Automatic download and resolution of mod dependencies
 * Mod update notifications
-* Mod profiles and sharing of them
-* View the mod description in the app
+* Mod profiles and profile sharing
+* In-app mod descriptions
+* Automatic detection of Steam and Epic Games installations
+* Manual game-folder selection when automatic detection is unavailable
 
 ## Reporting issues
 

@@ -332,7 +332,7 @@ func init() {
 
 	viper.Set("websocket-port", 33642)
 
-	viper.Set("github-release-repo", "satisfactorymodding/SatisfactoryModManager")
+	viper.Set("github-release-repo", "Hacknova49/SatisfactoryModManager")
 
 	// logging
 
