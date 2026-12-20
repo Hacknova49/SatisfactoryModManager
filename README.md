@@ -13,9 +13,9 @@ Implemented in [Wails](https://wails.io/) using [Svelte](https://svelte.dev/) an
 Check the [modding documentation](https://docs.ficsit.app/satisfactory-modding/latest/index.html#_for_users)
 for installation and usage instructions.
 
-Download the latest Windows installer from the
+Download the latest unofficial Windows standalone executable from the
 [GitHub Releases page](https://github.com/Hacknova49/SatisfactoryModManager/releases).
-The Windows release asset is named `SatisfactoryModManager-Setup.exe`.
+The unofficial Windows standalone release asset is named `SatisfactoryModManager.exe`.
 
 ## What's new in 3.2.1
 

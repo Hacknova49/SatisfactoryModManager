@@ -11,13 +11,12 @@ import (
 )
 
 func init() {
-	// Currently there is no standalone release for Windows
-	// registerUpdateType("standalone", func() UpdateType {
-	//   return UpdateType{
-	//	   ArtifactName: "SatisfactoryModManager.exe",
-	//	   Apply:        apply.MakeSingleFileApply(),
-	//   }
-	// })
+	registerUpdateType("standalone", func() UpdateType {
+		return UpdateType{
+			ArtifactName: "SatisfactoryModManager.exe",
+			Apply:        apply.MakeSingleFileApply(),
+		}
+	})
 	registerUpdateType("nsis", func() UpdateType {
 		return UpdateType{
 			ArtifactName: "SatisfactoryModManager-Setup.exe",

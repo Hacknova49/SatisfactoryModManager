@@ -22,8 +22,6 @@ builds:
 
     targets:
       - windows_amd64
-      - linux_amd64
-      - darwin_universal
 
     gobinary: task
     ldflags:
@@ -38,86 +36,14 @@ builds:
       - -skipbindings
       - -devtools
 
-    overrides:
-      - goos: linux
-        goarch: amd64
-        goamd64: v1
-        tags:
-          - webkit2_41
-
-  - id: appimage
-
-    binary: SatisfactoryModManager.AppImage # Parallel builds would overwrite each other, so we need to specify the binary name
-
-    goos:
-      - linux
-    goarch:
-      - amd64
-
-    gobinary: task
-    command: build:linux:appimage
-    ldflags:
-      # The default args
-      - -s -w -X main.version={{.Version}} -X main.commit={{.Commit}} -X main.date={{.Date}}
-      # Auto-update mode
-      - -X main.updateMode=appimage
-
-    flags:
-      - -- # Marker for task to interpret remaining arguments as CLI_ARGS
-      - -s
-      - -skipbindings
-      - -devtools
-
-    tags:
-      - webkit2_41
-
-  - id: nsis
-
-    binary: SatisfactoryModManager-Setup # This name must match the nsis script OutFile, so the installer overwrites the wails built exe
-
-    goos:
-      - windows
-    goarch:
-      - amd64
-
-    gobinary: task
-    ldflags:
-      # The default args
-      - -s -w -X main.version={{.Version}} -X main.commit={{.Commit}} -X main.date={{.Date}}
-      # Auto-update mode
-      - -X main.updateMode=nsis
-
-    flags:
-      - -- # Marker for task to interpret remaining arguments as CLI_ARGS
-      - -s
-      - -skipbindings
-      - -nsis
-      - -devtools
-
 ### Package
 
 archives:
-  - id: windows-nsis
-    builds:
-      - nsis
-    format: binary
-    name_template: SatisfactoryModManager-Setup
-
-  - id: appimage
-    builds:
-      - appimage
-    format: binary
-    name_template: '{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}{{ with .Arm }}v{{ . }}{{ end }}{{ with .Mips }}_{{ . }}{{ end }}.AppImage'
-
   - id: standalone
     builds:
       - standalone
     format: binary
-    name_template: '{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}{{ with .Arm }}v{{ . }}{{ end }}{{ with .Mips }}_{{ . }}{{ end }}{{ if eq .Os "darwin" }}.zip{{ end }}'
-    format_overrides:
-      # Skip the windows standalone build, as it is not ready yet
-      - goos: windows
-        format: none
+    name_template: SatisfactoryModManager
 
 checksum:
   name_template: 'checksums.txt'
@@ -136,21 +62,12 @@ release:
   # Include all artifacts
 
   header: |
-    ## Installation
-  
-    | Windows | Linux | MacOS |
-    |:-------:|:-----:|:-----:|
-    | [Download](https://github.com/Hacknova49/SatisfactoryModManager/releases/download/v{{.Version}}/SatisfactoryModManager-Setup.exe) | [Download (AppImage)](https://github.com/Hacknova49/SatisfactoryModManager/releases/download/v{{.Version}}/SatisfactoryModManager_linux_amd64.AppImage) |  [Download](https://github.com/Hacknova49/SatisfactoryModManager/releases/download/v{{.Version}}/SatisfactoryModManager_darwin_universal.zip) |
-    | | [Download (standalone)](https://github.com/Hacknova49/SatisfactoryModManager/releases/download/v{{.Version}}/SatisfactoryModManager_linux_amd64) <br/> *requires libwebkit2gtk-4.1 <br/> and gst-plugins-good* | |
-    
-    If you already have Satisfactory Mod Manager installed, you don't need to download it again, it will auto-update.
-    
-    ### Code Signing Policy
-    
-    Windows binaries are [signed](https://github.com/satisfactorymodding/SatisfactoryModManager/#code-signing-policy) using free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/)
+    ## Unofficial Windows Standalone
+
+    [Download SatisfactoryModManager.exe](https://github.com/Hacknova49/SatisfactoryModManager/releases/download/v{{.Version}}/SatisfactoryModManager.exe)
+
+    This is an unofficial Windows-only standalone build. Run the downloaded executable directly.
 
   templated_extra_files:
     - src: ./build/smm2/latest.yml.tmpl
       dst: latest.yml
-    - src: ./build/smm2/latest-linux.yml.tmpl
-      dst: latest-linux.yml
